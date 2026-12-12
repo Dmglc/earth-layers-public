@@ -1,0 +1,74 @@
+# .github/workflows/update.yml
+# Once a day (and whenever the "Run workflow" button is pressed) this:
+#   1. fetches the public feeds on GitHub's machines,
+#   2. checks the whole site for private data,
+#   3. commits the new data only if something changed,
+#   4. publishes the site to GitHub Pages.
+# It also publishes on every push to main, so a code change goes live too.
+
+name: Update and publish
+
+on:
+  schedule:
+    - cron: "17 11 * * *" # daily 11:17 UTC (6:17 AM Boston in winter); an odd minute avoids the top-of-hour rush
+  workflow_dispatch: # the manual "Run workflow" button
+  push:
+    branches: [main]
+
+permissions:
+  contents: write # commit the new data files
+  pages: write # publish to GitHub Pages
+  id-token: write # proves to Pages that this workflow is allowed to publish
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Fetch the public feeds
+        if: github.event_name != 'push'
+        run: node scripts/fetch.js
+
+      - name: Privacy check (stops everything on a hit)
+        env:
+          PRIVATE_WORDS: ${{ secrets.PRIVATE_WORDS }}
+        run: node scripts/privacy-check.js
+
+      - name: Commit only if the data changed
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No change today."
+          else
+            git commit -m "Update layers $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Gather only the public site files
+        run: |
+          mkdir _site
+          cp -r index.html .nojekyll css js layers data _site/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

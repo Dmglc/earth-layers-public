@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earth Layers: a live system, cut open</title>
+  <meta name="description" content="A self-updating site that pulls public data on a schedule. Each layer of the Earth is one part of the system, labeled and explained.">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header>
+    <div class="kicker">Plate 1 / Earth Layers / by Dylen Matovu</div>
+    <h1>A live system, cut open.</h1>
+    <p class="lede">This site updates itself every day with no computer of mine switched on. Each layer of the Earth below is one working part of it. Follow the labels to see how it runs, then open a layer to see the code.</p>
+  </header>
+
+  <main>
+    <section class="plate" data-plate="FIG. 1  CUTAWAY">
+      <svg viewBox="0 0 900 470" role="img" aria-labelledby="fig1">
+        <title id="fig1">Cutaway of the Earth. Atmosphere: live public feeds. Crust: this page. Mantle: the daily automation. Outer core: the algorithms. Inner core: the privacy check.</title>
+        <!-- whole planet, then a quarter cut away to show the inside -->
+        <circle cx="300" cy="235" r="215" fill="none" stroke="var(--atmos)" stroke-width="2" stroke-dasharray="4 6"/>
+        <circle cx="300" cy="235" r="190" fill="#1d3a5c"/>
+        <g>
+          <path d="M300 235 L300 45 A190 190 0 0 1 490 235 Z" fill="var(--crust)"/>
+          <path d="M300 235 L300 60 A175 175 0 0 1 475 235 Z" fill="var(--mantle)"/>
+          <path d="M300 235 L300 140 A95 95 0 0 1 395 235 Z" fill="var(--outer)"/>
+          <path d="M300 235 L300 190 A45 45 0 0 1 345 235 Z" fill="var(--inner)"/>
+        </g>
+        <!-- leader lines and labels -->
+        <g>
+          <circle class="dot" cx="420" cy="70" r="3"/><polyline class="leader" points="420,70 560,40 600,40"/>
+          <text class="label" x="606" y="44">ATMOSPHERE · live public feeds</text>
+          <text class="small" x="606" y="60">Rockstar channel feed, MA Legislature API</text>
+
+          <circle class="dot" cx="440" cy="110" r="3"/><polyline class="leader" points="440,110 560,120 600,120"/>
+          <text class="label" x="606" y="124">CRUST · this page</text>
+          <text class="small" x="606" y="140">HTML, CSS, a little JavaScript</text>
+
+          <circle class="dot" cx="430" cy="185" r="3"/><polyline class="leader" points="430,185 560,200 600,200"/>
+          <text class="label" x="606" y="204">MANTLE · the daily automation</text>
+          <text class="small" x="606" y="220">GitHub Actions, on a schedule</text>
+
+          <circle class="dot" cx="360" cy="200" r="3"/><polyline class="leader" points="360,200 520,280 600,280"/>
+          <text class="label" x="606" y="284">OUTER CORE · the algorithms</text>
+          <text class="small" x="606" y="300">parse, filter, sort, compare</text>
+
+          <circle class="dot" cx="318" cy="222" r="3"/><polyline class="leader" points="318,222 480,360 600,360"/>
+          <text class="label" x="606" y="364">INNER CORE · the privacy check</text>
+          <text class="small" x="606" y="380">nothing private gets published</text>
+        </g>
+        <text class="small" x="300" y="460" text-anchor="middle">not to scale</text>
+      </svg>
+    </section>
+
+    <section class="feeds">
+      <article class="plate feed" data-plate="LAYER A · ATMOSPHERE" id="gta6">
+        <h2><span class="swatch" style="background:var(--atmos)"></span><a href="layers/gta6.html">GTA 6 news →</a></h2>
+        <p class="meta">Loading…</p>
+      </article>
+      <article class="plate feed" data-plate="LAYER B · ATMOSPHERE" id="ma-laws">
+        <h2><span class="swatch" style="background:var(--atmos)"></span><a href="layers/ma-rules.html">Massachusetts rule changes →</a></h2>
+        <p class="meta">Loading…</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built and maintained by Dylen Matovu. Code: <a href="https://github.com/Dmglc">github.com/Dmglc</a>. Data belongs to its sources, linked on every item. Not affiliated with Rockstar Games or the Massachusetts Legislature.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

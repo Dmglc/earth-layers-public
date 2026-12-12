@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it works: Massachusetts rule changes layer</title>
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <header>
+    <div class="kicker">Plate 3 / Layer B / <a href="../index.html">back to the cutaway</a></div>
+    <h1>Massachusetts rule changes: how it works</h1>
+    <p class="lede">The problem: know when a new state law actually passes, from the official record, not from headlines.</p>
+  </header>
+
+  <main>
+    <section class="plate" data-plate="FIG. 3  DATA FLOW">
+      <svg viewBox="0 0 900 200" role="img" aria-labelledby="fig3">
+        <title id="fig3">Data flow: the Massachusetts Legislature API returns this year's session laws, the fetch script sorts and trims them, writes ma-laws.json, and this page reads it.</title>
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--atmos)"/></marker>
+        </defs>
+        <g fill="none" stroke="var(--line)" stroke-width="1.5">
+          <rect x="20" y="60" width="180" height="80"/>
+          <rect x="260" y="60" width="180" height="80"/>
+          <rect x="500" y="60" width="160" height="80"/>
+          <rect x="720" y="60" width="160" height="80"/>
+        </g>
+        <g stroke="var(--atmos)" stroke-width="2" marker-end="url(#arrow)">
+          <line x1="200" y1="100" x2="255" y2="100"/>
+          <line x1="440" y1="100" x2="495" y2="100"/>
+          <line x1="660" y1="100" x2="715" y2="100"/>
+        </g>
+        <text class="label" x="110" y="95" text-anchor="middle">SOURCE</text>
+        <text class="small" x="110" y="115" text-anchor="middle">MA Legislature API</text>
+        <text class="label" x="350" y="95" text-anchor="middle">FETCH SCRIPT</text>
+        <text class="small" x="350" y="115" text-anchor="middle">sort by chapter, top 10</text>
+        <text class="label" x="580" y="95" text-anchor="middle">DATA FILE</text>
+        <text class="small" x="580" y="115" text-anchor="middle">data/ma-laws.json</text>
+        <text class="label" x="800" y="95" text-anchor="middle">THIS SITE</text>
+        <text class="small" x="800" y="115" text-anchor="middle">title, status, link</text>
+        <text class="small" x="350" y="170" text-anchor="middle">about 4.4 MB in, about 3 KB out (measured 12/11/26)</text>
+      </svg>
+    </section>
+
+    <section class="plate" data-plate="STEPS">
+      <h2>What happens each day</h2>
+      <ol class="steps">
+        <li><strong>Ask the official API.</strong> The Massachusetts Legislature publishes a public API (<code>malegislature.gov/api</code>). <code>/SessionLaws/{year}</code> returns every act that became law that year, signed by the Governor or approved by voters.</li>
+        <li><strong>Sort.</strong> Chapters are numbered in the order they pass, so the highest chapter number is the newest law. Chapter numbers arrive as text, so the script turns them into numbers first; sorted as text, "99" would land after "285".</li>
+        <li><strong>New year.</strong> On January 1 the new year has no laws yet, so the script falls back to last year's list until the first new law passes.</li>
+        <li><strong>Trim.</strong> Keep the ten newest. Keep only the title, chapter, status and a link; the full legal text stays on the Legislature's site, where it belongs.</li>
+        <li><strong>Compare and fail safe.</strong> Same rules as every layer: write only on a real change, keep yesterday's copy if the API is down.</li>
+      </ol>
+    </section>
+
+    <section class="plate" data-plate="CODE">
+      <h2>The core of it</h2>
+<pre><code>const num = (c) =&gt; parseInt(String(c).replace(/\D/g, ""), 10) || 0;
+const items = all
+  .sort((a, b) =&gt; num(b.ChapterNumber) - num(a.ChapterNumber))
+  .slice(0, 10)
+  .map((law) =&gt; ({ title: law.Title, status: law.Status, ... }));</code></pre>
+      <p>Full file: <a href="https://github.com/Dmglc/earth-layers-public/blob/main/scripts/fetch.js">scripts/fetch.js</a>. The sort is O(n log n) over a few hundred laws a year, which takes well under a second.</p>
+    </section>
+  </main>
+
+  <footer><p>Law titles and status come from the Massachusetts Legislature Public API and link back to malegislature.gov. Not affiliated with the General Court.</p></footer>
+</body>
+</html>

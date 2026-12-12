@@ -1,0 +1,68 @@
+{
+  "layer": "Massachusetts rule changes",
+  "source": "Massachusetts Legislature Public API, session laws",
+  "sourceUrl": "https://malegislature.gov/api/swagger/index.html",
+  "updated": "2026-12-12T01:19:47.083Z",
+  "items": [
+    {
+      "title": "AN ACT TO PROTECT WATER AND NATURE",
+      "chapter": "Chapter 285 of 2026",
+      "status": "Approved by the People at the State Election, November 3, 2026",
+      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter285"
+    },
+    {
+      "title": "AN ACT TO IMPROVE ACCESS TO PUBLIC RECORDS",
+      "chapter": "Chapter 284 of 2026",
+      "status": "Approved by the People at the State Election, November 3, 2026",
+      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter284"
+    },
+    {
+      "title": "AN ACT RELATIVE TO LABOR RELATIONS POLICIES FOR COMMITTEE FOR PUBLIC COUNSEL SERVICES EMPLOYEES",
+      "chapter": "Chapter 283 of 2026",
+      "status": "Approved by the People at the State Election, November 3, 2026",
+      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter283"
+    },
+    {
+      "title": "AN ACT RELATIVE TO ELECTION DAY REGISTRATION.",
+      "chapter": "Chapter 282 of 2026",
+      "status": "Approved by the People at the State Election, November 3, 2026",
+      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter282"
+    },
+    {
+      "title": "AN ACT UPDATING THE MOVE OVER LAW",
+      "chapter": "Chapter 281 of 2026",
+      "status": "Approved by the Governor, December 1, 2026",
+      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter281"
+    },
+    {
+      "title": "AN ACT DIRECTING THE CITY OF BOSTON POLICE DEPARTMENT TO WAIVE THE MAXIMUM AGE REQUIREMENT FOR POLICE OFFICERS FOR LUISA FERNANDES",
+      "chapter": "Chapter 280 of 2026",
+      "status": "Approved by the Governor, December 1, 2026",
+      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter280"
+    },
+    {
+      "title": "AN ACT DIRECTING THE CITY OF BOSTON POLICE DEPARTMENT TO WAIVE THE MAXIMUM AGE REQUIREMENT FOR POLICE OFFICERS FOR CONSTANTINOS PAPADOPOULOS",
+      "chapter": "Chapter 279 of 2026",
+      "status": "Approved by the Governor, December 1, 2026",
+      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter279"
+    },
+    {
+      "title": "AN ACT DESIGNATING APRIL 5 AS OKUR-CHUNG NEURODEVELOPMENTAL SYNDROME AWARENESS DAY",
+      "chapter": "Chapter 278 of 2026",
+      "status": "Approved by the Governor, November 24, 2026",
+      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter278"
+    },
+    {
+      "title": "AN ACT ESTABLISHING A SICK LEAVE BANK FOR GINA DELLAGATTA, AN EMPLOYEE OF THE DEPARTMENT OF MENTAL HEALTH",
+      "chapter": "Chapter 277 of 2026",
+      "status": "Approved by the Governor, November 24, 2026",
+      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter277"
+    },
+    {
+      "title": "AN ACT DIRECTING THE CITY OF BOSTON POLICE DEPARTMENT TO WAIVE THE MAXIMUM AGE REQUIREMENT FOR POLICE OFFICERS FOR EDNY JOSEPH",
+      "chapter": "Chapter 276 of 2026",
+      "status": "Approved by the Governor, November 24, 2026",
+      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter276"
+    }
+  ]
+}
