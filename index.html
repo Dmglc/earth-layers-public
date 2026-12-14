@@ -1,73 +1,237 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="darkreader-lock"><!-- the page is already dark; stops the Dark Reader extension repainting the drawing -->
   <title>Earth Layers: a live system, cut open</title>
-  <meta name="description" content="A self-updating site that pulls public data on a schedule. Each layer of the Earth is one part of the system, labeled and explained.">
+  <meta name="description" content="A self-updating site that pulls public data on a daily GitHub Actions schedule. Each layer of the Earth is one working part of the system, labeled and inspectable.">
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <header>
-    <div class="kicker">Plate 1 / Earth Layers / by Dylen Matovu</div>
-    <h1>A live system, cut open.</h1>
-    <p class="lede">This site updates itself every day with no computer of mine switched on. Each layer of the Earth below is one working part of it. Follow the labels to see how it runs, then open a layer to see the code.</p>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="https://dmglc.github.io/">
+        <span class="brand-led" aria-hidden="true"></span>
+        <span>DMGLC</span>
+        <span class="brand-sep" aria-hidden="true">//</span>
+        <span class="brand-sub">EARTH LAYERS PUBLIC</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#cutaway">Cutaway</a>
+        <a href="#feeds">Live Feeds</a>
+        <a href="layers/ma-rules.html">MA Rules Spec</a>
+        <a href="layers/gta6.html">Atom XML Spec</a>
+        <a href="https://dmglc.github.io/">Portfolio</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle light or dark bench theme">
+          <span aria-hidden="true">&#9788;</span>
+          <span id="theme-label">LIGHT</span>
+        </button>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="plate" data-plate="FIG. 1  CUTAWAY">
-      <svg viewBox="0 0 900 470" role="img" aria-labelledby="fig1">
-        <title id="fig1">Cutaway of the Earth. Atmosphere: live public feeds. Crust: this page. Mantle: the daily automation. Outer core: the algorithms. Inner core: the privacy check.</title>
-        <!-- whole planet, then a quarter cut away to show the inside -->
-        <circle cx="300" cy="235" r="215" fill="none" stroke="#6ec6ff" stroke-width="2" stroke-dasharray="4 6"/>
-        <circle cx="300" cy="235" r="190" fill="#1d3a5c"/>
-        <g>
-          <path d="M300 235 L300 45 A190 190 0 0 1 490 235 Z" fill="#c9a26b"/>
-          <path d="M300 235 L300 60 A175 175 0 0 1 475 235 Z" fill="#e07a3f"/>
-          <path d="M300 235 L300 140 A95 95 0 0 1 395 235 Z" fill="#f2b84b"/>
-          <path d="M300 235 L300 190 A45 45 0 0 1 345 235 Z" fill="#fff1c9"/>
-        </g>
-        <!-- leader lines and labels -->
-        <g>
-          <circle class="dot" cx="420" cy="70" r="3"/><polyline class="leader" points="420,70 560,40 600,40"/>
-          <text class="label" x="606" y="44">ATMOSPHERE · live public feeds</text>
-          <text class="small" x="606" y="60">Rockstar channel feed, MA Legislature API</text>
+  <div class="wrap hero-header">
+    <div class="eyebrow-row">
+      <span class="kicker">PLATE 1 / EARTH LAYERS / BY DYLEN MATOVU</span>
+      <span class="live-pill">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="cron-pill">SYNCING LIVE CRON STATUS...</span>
+      </span>
+    </div>
+    <h1>A live system, <span>cut open.</span></h1>
+    <p class="lede">
+      This site updates itself every day with no computer of mine switched on. Click any layer of the Earth below (or press keys <code>1</code> through <code>5</code>) to inspect how the feeds, static renderer, GitHub Actions schedule, algorithms, and pre-publish privacy gate work together.
+    </p>
 
-          <circle class="dot" cx="440" cy="110" r="3"/><polyline class="leader" points="440,110 560,120 600,120"/>
-          <text class="label" x="606" y="124">CRUST · this page</text>
-          <text class="small" x="606" y="140">HTML, CSS, a little JavaScript</text>
+    <dl class="hud" aria-label="System telemetry">
+      <div class="hud-cell hud-boss">
+        <dt>LAST CRON CHECK</dt>
+        <dd class="num" id="hud-checked">Loading...</dd>
+        <span class="hud-sub" id="hud-checked-sub">Daily GitHub Actions UTC</span>
+      </div>
+      <div class="hud-cell">
+        <dt>PIPELINE FAILURES</dt>
+        <dd class="num" id="hud-failed">0</dd>
+        <span class="hud-sub">Fail-safe preserves last good JSON</span>
+      </div>
+      <div class="hud-cell">
+        <dt>PAYLOAD REDUCTION</dt>
+        <dd class="num">4.4 MB &rarr; 3 KB</dd>
+        <span class="hud-sub">Top 10 sorted, zero bloat</span>
+      </div>
+      <div class="hud-cell">
+        <dt>SECURITY MODEL</dt>
+        <dd class="num">textContent Only</dd>
+        <span class="hud-sub">0 innerHTML · 0 cookies · CI PII gate</span>
+      </div>
+    </dl>
+  </div>
 
-          <circle class="dot" cx="430" cy="185" r="3"/><polyline class="leader" points="430,185 560,200 600,200"/>
-          <text class="label" x="606" y="204">MANTLE · the daily automation</text>
-          <text class="small" x="606" y="220">GitHub Actions, on a schedule</text>
+  <main class="wrap">
+    <section id="cutaway" class="plate" data-plate="FIG. 1 // INTERACTIVE 5-LAYER PLANETARY CUTAWAY">
+      <div class="cutaway-grid">
+        <div class="cutaway-stage">
+          <svg class="cutaway-svg" viewBox="0 0 640 470" role="img" aria-labelledby="fig1">
+            <title id="fig1">Interactive cutaway of the Earth. Atmosphere: live public feeds. Crust: this page. Mantle: daily GitHub Actions automation. Outer core: parsing and sorting algorithms. Inner core: automated privacy check.</title>
+            <defs>
+              <radialGradient id="spaceGlow" cx="44%" cy="50%" r="54%">
+                <stop offset="0%" stop-color="#6ec6ff" stop-opacity="0.22"/>
+                <stop offset="65%" stop-color="#1d3a5c" stop-opacity="0.08"/>
+                <stop offset="100%" stop-color="#060d12" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="oceanGrad" cx="38%" cy="35%" r="68%">
+                <stop offset="0%" stop-color="#2a5d8f"/>
+                <stop offset="65%" stop-color="#173454"/>
+                <stop offset="100%" stop-color="#0c1c30"/>
+              </radialGradient>
+              <radialGradient id="mantleGrad" cx="30%" cy="65%" r="75%">
+                <stop offset="0%" stop-color="#f59a4e"/>
+                <stop offset="100%" stop-color="#c95620"/>
+              </radialGradient>
+              <radialGradient id="coreGrad" cx="35%" cy="65%" r="70%">
+                <stop offset="0%" stop-color="#fff8de"/>
+                <stop offset="100%" stop-color="#f2b84b"/>
+              </radialGradient>
+            </defs>
 
-          <circle class="dot" cx="360" cy="200" r="3"/><polyline class="leader" points="360,200 520,280 600,280"/>
-          <text class="label" x="606" y="284">OUTER CORE · the algorithms</text>
-          <text class="small" x="606" y="300">parse, filter, sort, compare</text>
+            <rect width="640" height="470" fill="#060d12"/>
+            <circle cx="245" cy="235" r="245" fill="url(#spaceGlow)"/>
 
-          <circle class="dot" cx="318" cy="222" r="3"/><polyline class="leader" points="318,222 480,360 600,360"/>
-          <text class="label" x="606" y="364">INNER CORE · the privacy check</text>
-          <text class="small" x="606" y="380">nothing private gets published</text>
-        </g>
-        <text class="small" x="300" y="460" text-anchor="middle">not to scale</text>
-      </svg>
+            <!-- Subtle stars -->
+            <g fill="#cfe8ff" opacity="0.55">
+              <circle cx="38" cy="48" r="1.3"/><circle cx="92" cy="84" r="1"/><circle cx="52" cy="180" r="1.2"/>
+              <circle cx="64" cy="390" r="1.4"/><circle cx="144" cy="422" r="1"/><circle cx="440" cy="42" r="1.2"/>
+              <circle cx="595" cy="96" r="1.3"/><circle cx="574" cy="410" r="1.2"/><circle cx="485" cy="430" r="1"/>
+            </g>
+
+            <!-- Layer 1: Atmosphere (Orbit Ring) -->
+            <g class="earth-layer is-active" data-layer="atmosphere" role="button" tabindex="0" aria-label="Layer 1 Atmosphere">
+              <circle cx="245" cy="235" r="210" fill="none" stroke="#6ec6ff" stroke-opacity="0.22" stroke-width="14"/>
+              <circle cx="245" cy="235" r="210" fill="none" stroke="#6ec6ff" stroke-width="2" stroke-dasharray="5 7"/>
+              <circle cx="245" cy="25" r="4.5" fill="#6ec6ff">
+                <animateTransform attributeName="transform" type="rotate" from="0 245 235" to="360 245 235" dur="18s" repeatCount="indefinite"/>
+              </circle>
+              <circle class="dot" cx="364" cy="64" r="3.5" fill="#6ec6ff"/>
+              <polyline class="leader" points="364,64 438,48 456,48" stroke="#6ec6ff"/>
+              <text class="label" x="462" y="45">01 ATMOSPHERE</text>
+              <text class="small" x="462" y="61">Live public feeds</text>
+            </g>
+
+            <!-- Planet Ocean Base -->
+            <circle cx="245" cy="235" r="186" fill="url(#oceanGrad)" stroke="#386896" stroke-width="1.4"/>
+            <!-- Subtle continent silhouettes on the uncut hemisphere -->
+            <path d="M126 168 Q154 142 188 158 Q196 186 168 206 Q138 202 126 168 Z" fill="#234e4a" opacity="0.55"/>
+            <path d="M112 248 Q158 236 186 272 Q178 322 142 332 Q108 302 112 248 Z" fill="#234e4a" opacity="0.5"/>
+            <path d="M188 338 Q224 328 242 362 Q216 388 182 372 Z" fill="#234e4a" opacity="0.45"/>
+
+            <!-- Layer 2: Crust -->
+            <g class="earth-layer" data-layer="crust" role="button" tabindex="0" aria-label="Layer 2 Crust">
+              <path d="M245 235 L245 49 A186 186 0 0 1 431 235 Z" fill="#c9a26b" stroke="#060d12" stroke-width="1.2"/>
+              <circle class="dot" cx="386" cy="112" r="3.5" fill="#c9a26b"/>
+              <polyline class="leader" points="386,112 438,132 456,132" stroke="#c9a26b"/>
+              <text class="label" x="462" y="129">02 CRUST</text>
+              <text class="small" x="462" y="145">Static HTML / CSS / JS</text>
+            </g>
+
+            <!-- Layer 3: Mantle -->
+            <g class="earth-layer" data-layer="mantle" role="button" tabindex="0" aria-label="Layer 3 Mantle">
+              <path d="M245 235 L245 66 A169 169 0 0 1 414 235 Z" fill="url(#mantleGrad)" stroke="#060d12" stroke-width="1.2"/>
+              <circle class="dot" cx="372" cy="186" r="3.5" fill="#e07a3f"/>
+              <polyline class="leader" points="372,186 438,216 456,216" stroke="#e07a3f"/>
+              <text class="label" x="462" y="213">03 MANTLE</text>
+              <text class="small" x="462" y="229">Daily GitHub Actions</text>
+            </g>
+
+            <!-- Layer 4: Outer Core -->
+            <g class="earth-layer" data-layer="outer" role="button" tabindex="0" aria-label="Layer 4 Outer Core">
+              <path d="M245 235 L245 138 A97 97 0 0 1 342 235 Z" fill="url(#coreGrad)" stroke="#060d12" stroke-width="1.2"/>
+              <circle class="dot" cx="312" cy="204" r="3.5" fill="#f2b84b"/>
+              <polyline class="leader" points="312,204 422,300 456,300" stroke="#f2b84b"/>
+              <text class="label" x="462" y="297">04 OUTER CORE</text>
+              <text class="small" x="462" y="313">Parse, filter, sort, diff</text>
+            </g>
+
+            <!-- Layer 5: Inner Core -->
+            <g class="earth-layer" data-layer="inner" role="button" tabindex="0" aria-label="Layer 5 Inner Core">
+              <path d="M245 235 L245 186 A49 49 0 0 1 294 235 Z" fill="#fff6d6" stroke="#060d12" stroke-width="1.2"/>
+              <circle class="dot" cx="268" cy="222" r="3.5" fill="#fff1c9"/>
+              <polyline class="leader" points="268,222 400,384 456,384" stroke="#fff1c9"/>
+              <text class="label" x="462" y="381">05 INNER CORE</text>
+              <text class="small" x="462" y="397">CI PII privacy gate</text>
+            </g>
+
+            <!-- Cutaway edge highlights -->
+            <line x1="245" y1="49" x2="245" y2="235" stroke="#060d12" stroke-width="2.2"/>
+            <line x1="245" y1="235" x2="431" y2="235" stroke="#060d12" stroke-width="2.2"/>
+            <text class="small" x="245" y="456" text-anchor="middle">NOT TO SCALE · CLICK ANY LAYER OR PRESS KEYS 1-5</text>
+          </svg>
+        </div>
+
+        <aside class="inspector" aria-live="polite" aria-label="Selected layer specification">
+          <div class="layer-pills" role="tablist" aria-label="Select Earth layer">
+            <button type="button" class="layer-pill is-active" data-layer="atmosphere"><i style="background:var(--atmos)"></i>01 Atmos</button>
+            <button type="button" class="layer-pill" data-layer="crust"><i style="background:var(--crust)"></i>02 Crust</button>
+            <button type="button" class="layer-pill" data-layer="mantle"><i style="background:var(--mantle)"></i>03 Mantle</button>
+            <button type="button" class="layer-pill" data-layer="outer"><i style="background:var(--outer)"></i>04 Outer</button>
+            <button type="button" class="layer-pill" data-layer="inner"><i style="background:var(--inner)"></i>05 Core</button>
+          </div>
+
+          <div class="insp-head">
+            <span class="insp-kicker" id="insp-kicker">LAYER 01 // ATMOSPHERE</span>
+            <span class="insp-badge" id="insp-badge">LIVE PUBLIC FEEDS</span>
+          </div>
+          <h2 class="insp-title" id="insp-title">Official Public Data Sources</h2>
+          <p class="insp-desc" id="insp-desc">Pulls official Massachusetts Legislature session laws (JSON API) and Rockstar Games' official YouTube Atom XML feed without scraping disallowed pages or storing paid API keys.</p>
+
+          <dl class="insp-specs">
+            <div>
+              <dt>PRIMARY FILE</dt>
+              <dd id="insp-file">scripts/fetch.js</dd>
+            </div>
+            <div>
+              <dt>COMPLEXITY / GUARANTEE</dt>
+              <dd id="insp-cost">O(n) parse · fail-safe</dd>
+            </div>
+          </dl>
+
+          <a class="insp-link" id="insp-link" href="layers/ma-rules.html">Open MA Rules walkthrough &rarr;</a>
+        </aside>
+      </div>
     </section>
 
-    <section class="feeds">
-      <article class="plate feed" data-plate="LAYER A · ATMOSPHERE" id="gta6">
-        <h2><span class="swatch" style="background:var(--atmos)"></span><a href="layers/gta6.html">GTA 6 news →</a></h2>
-        <p class="meta">Loading…</p>
+    <section id="feeds" class="feeds" aria-label="Live automated feeds">
+      <article class="plate feed" data-plate="LAYER A // ATMOSPHERE" id="gta6">
+        <div class="feed-head">
+          <h2><span class="swatch" style="background:var(--atmos)"></span><a href="layers/gta6.html">GTA 6 news</a></h2>
+          <a class="feed-walk" href="layers/gta6.html">How it works &rarr;</a>
+        </div>
+        <div class="filter-bar">
+          <input type="search" class="filter-input" data-filter="gta6" placeholder="Filter Rockstar feed..." aria-label="Filter GTA 6 news items">
+          <span class="filter-count num" data-count="gta6">--</span>
+        </div>
+        <p class="meta">Loading live JSON...</p>
       </article>
-      <article class="plate feed" data-plate="LAYER B · ATMOSPHERE" id="ma-laws">
-        <h2><span class="swatch" style="background:var(--atmos)"></span><a href="layers/ma-rules.html">Massachusetts rule changes →</a></h2>
-        <p class="meta">Loading…</p>
+
+      <article class="plate feed" data-plate="LAYER B // ATMOSPHERE" id="ma-laws">
+        <div class="feed-head">
+          <h2><span class="swatch" style="background:var(--mantle)"></span><a href="layers/ma-rules.html">Massachusetts rule changes</a></h2>
+          <a class="feed-walk" href="layers/ma-rules.html">How it works &rarr;</a>
+        </div>
+        <div class="filter-bar">
+          <input type="search" class="filter-input" data-filter="ma-laws" placeholder="Filter MA session laws..." aria-label="Filter Massachusetts session laws">
+          <span class="filter-count num" data-count="ma-laws">--</span>
+        </div>
+        <p class="meta">Loading live JSON...</p>
       </article>
     </section>
   </main>
 
   <footer>
-    <p>Built and maintained by Dylen Matovu. Code: <a href="https://github.com/Dmglc">github.com/Dmglc</a>. Data belongs to its sources, linked on every item. Not affiliated with Rockstar Games or the Massachusetts Legislature.</p>
+    <div class="wrap footer-inner">
+      <p>Built and maintained by Dylen Matovu · <a href="https://dmglc.github.io/">Portfolio</a> · <a href="https://github.com/Dmglc/earth-layers-public" target="_blank" rel="noopener">Source on GitHub</a></p>
+      <p>Data belongs to its sources, linked on every item. Not affiliated with Rockstar Games or the Massachusetts Legislature.</p>
+    </div>
   </footer>
 
   <script src="js/app.js"></script>

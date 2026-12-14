@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,56 +8,82 @@
   <link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
-  <header>
-    <div class="kicker">Plate 2 / Layer A / <a href="../index.html">back to the cutaway</a></div>
-    <h1>GTA 6 news: how it works</h1>
-    <p class="lede">The problem: keep a list of official Grand Theft Auto VI announcements current without anyone checking by hand, and without scraping a site that asks bots to stay out.</p>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-led" aria-hidden="true"></span>
+        <span>EARTH LAYERS</span>
+        <span class="brand-sep" aria-hidden="true">//</span>
+        <span class="brand-sub">LAYER A SPEC</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="../index.html">&larr; Back to Cutaway</a>
+        <a href="ma-rules.html">Layer B: MA Rules</a>
+        <a href="https://dmglc.github.io/">Portfolio</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle light or dark bench theme">
+          <span aria-hidden="true">&#9788;</span>
+          <span id="theme-label">LIGHT</span>
+        </button>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="plate" data-plate="FIG. 2  DATA FLOW">
-      <svg viewBox="0 0 900 200" role="img" aria-labelledby="fig2">
+  <div class="wrap hero-header">
+    <div class="eyebrow-row">
+      <span class="kicker">PLATE 2 / LAYER A / OFFICIAL ATOM XML FEED</span>
+    </div>
+    <h1>GTA 6 news: <span>how it works.</span></h1>
+    <p class="lede">The problem: keep a list of official Grand Theft Auto VI announcements current without anyone checking by hand, and without scraping a site whose robots.txt asks bots to stay out.</p>
+  </div>
+
+  <main class="wrap">
+    <section class="plate" data-plate="FIG. 2 // AUTOMATED DATA FLOW">
+      <svg class="flow-svg" viewBox="0 0 900 210" role="img" aria-labelledby="fig2">
         <title id="fig2">Data flow: the Rockstar channel feed goes to the fetch script on GitHub's machine, which writes gta6.json, which this page reads.</title>
-        <g fill="none" stroke="#3a5578" stroke-width="1.5">
-          <rect x="20" y="60" width="180" height="80"/>
-          <rect x="260" y="60" width="180" height="80"/>
-          <rect x="500" y="60" width="160" height="80"/>
-          <rect x="720" y="60" width="160" height="80"/>
-        </g>
-        <g stroke="#6ec6ff" stroke-width="2" marker-end="url(#arrow)">
-          <line x1="200" y1="100" x2="255" y2="100"/>
-          <line x1="440" y1="100" x2="495" y2="100"/>
-          <line x1="660" y1="100" x2="715" y2="100"/>
-        </g>
         <defs>
-          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6ec6ff"/></marker>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#4be3d4"/></marker>
         </defs>
-        <text class="label" x="110" y="95" text-anchor="middle">SOURCE</text>
-        <text class="small" x="110" y="115" text-anchor="middle">Rockstar channel feed</text>
-        <text class="label" x="350" y="95" text-anchor="middle">FETCH SCRIPT</text>
-        <text class="small" x="350" y="115" text-anchor="middle">scripts/fetch.js, daily</text>
-        <text class="label" x="580" y="95" text-anchor="middle">DATA FILE</text>
-        <text class="small" x="580" y="115" text-anchor="middle">data/gta6.json</text>
-        <text class="label" x="800" y="95" text-anchor="middle">THIS SITE</text>
-        <text class="small" x="800" y="115" text-anchor="middle">js/app.js draws it</text>
-        <text class="small" x="350" y="170" text-anchor="middle">runs on GitHub's computer, not mine</text>
+        <g fill="#0c1a24" stroke="#345666" stroke-width="1.6">
+          <rect x="24" y="54" width="184" height="86" rx="8"/>
+          <rect x="256" y="54" width="184" height="86" rx="8"/>
+          <rect x="488" y="54" width="174" height="86" rx="8"/>
+          <rect x="710" y="54" width="166" height="86" rx="8"/>
+        </g>
+        <g stroke="#4be3d4" stroke-width="2" marker-end="url(#arrow)">
+          <line x1="208" y1="97" x2="250" y2="97"/>
+          <line x1="440" y1="97" x2="482" y2="97"/>
+          <line x1="662" y1="97" x2="704" y2="97"/>
+        </g>
+        <circle r="3.5" fill="#6ec6ff">
+          <animate attributeName="cx" values="208;250;440;482;662;704" dur="3.6s" repeatCount="indefinite"/>
+          <animate attributeName="cy" values="97;97;97;97;97;97" dur="3.6s" repeatCount="indefinite"/>
+        </circle>
+        <text class="label" x="116" y="90" text-anchor="middle">01 SOURCE</text>
+        <text class="small" x="116" y="112" text-anchor="middle">Rockstar Atom XML</text>
+        <text class="label" x="348" y="90" text-anchor="middle">02 FETCH SCRIPT</text>
+        <text class="small" x="348" y="112" text-anchor="middle">scripts/fetch.js, daily</text>
+        <text class="label" x="575" y="90" text-anchor="middle">03 DATA FILE</text>
+        <text class="small" x="575" y="112" text-anchor="middle">data/gta6.json</text>
+        <text class="label" x="793" y="90" text-anchor="middle">04 THIS SITE</text>
+        <text class="small" x="793" y="112" text-anchor="middle">js/app.js draws it</text>
+        <text class="small" x="450" y="182" text-anchor="middle">RUNS ON GITHUB'S CLOUD RUNNER, NOT MY PERSONAL PC</text>
       </svg>
     </section>
 
-    <section class="plate" data-plate="STEPS">
+    <section class="plate" data-plate="EXECUTION STEPS">
       <h2>What happens each day</h2>
       <ol class="steps">
         <li><strong>Pick an allowed source.</strong> Rockstar's news site has no feed and its robots.txt turns bots away, so the layer reads the public feed of Rockstar's official YouTube channel instead. Same announcements, and the feed exists to be read by programs.</li>
-        <li><strong>Fetch.</strong> Every morning (6:17 AM Boston time in winter, 7:17 in summer, because the schedule runs on UTC) a scheduled GitHub Action downloads the feed (Atom XML) with a named User-Agent, so the source can see who is asking.</li>
-        <li><strong>Parse.</strong> The script splits the XML at every <code>&lt;entry&gt;</code> and pulls out the title, link and date with three small regular expressions. No library needed.</li>
-        <li><strong>Filter.</strong> A pattern keeps only titles about GTA VI (<code>gta vi</code>, <code>vice city</code>, <code>leonida</code> and similar).</li>
-        <li><strong>Sort and trim.</strong> Newest first by date (ISO dates sort correctly as plain text), top ten kept.</li>
-        <li><strong>Compare.</strong> If the ten items match yesterday's, the list file is left alone, so its history only records real news. A small status file still gets the new "last checked" time.</li>
-        <li><strong>Fail safe.</strong> If the feed is down or empty, yesterday's file stays. The page never goes blank.</li>
+        <li><strong>Fetch on schedule.</strong> Every morning (6:17 AM Boston time in winter, 7:17 in summer, because the schedule runs on UTC) a scheduled GitHub Action downloads the Atom XML feed with a named User-Agent.</li>
+        <li><strong>Parse without heavy dependencies.</strong> The script splits the XML at every <code>&lt;entry&gt;</code> and extracts title, link, and date with three small regular expressions. No library needed.</li>
+        <li><strong>Filter signal.</strong> A pattern keeps only titles about GTA VI (<code>gta vi</code>, <code>vice city</code>, <code>leonida</code> and similar).</li>
+        <li><strong>Sort and trim.</strong> Newest first by ISO date, top ten kept.</li>
+        <li><strong>Compare before committing.</strong> If the ten items match yesterday's, the list file is left alone so git history only records real changes. <code>status.json</code> still stamps the fresh check time.</li>
+        <li><strong>Fail safe.</strong> If the feed is down or empty, yesterday's file stays intact. The page never goes blank.</li>
       </ol>
     </section>
 
-    <section class="plate" data-plate="CODE">
+    <section class="plate" data-plate="CORE ALGORITHM">
       <h2>The core of it</h2>
 <pre><code>function parseFeed(xml) {
   const entries = xml.split("&lt;entry&gt;").slice(1);
@@ -70,10 +96,27 @@
     };
   });
 }</code></pre>
-      <p>Full file: <a href="https://github.com/Dmglc/earth-layers-public/blob/main/scripts/fetch.js">scripts/fetch.js</a>. Cost of the work: one pass over the feed, so it grows in a straight line with the number of entries (O(n)), plus a sort of at most a few dozen items.</p>
+      <p>Full file: <a href="https://github.com/Dmglc/earth-layers-public/blob/main/scripts/fetch.js" target="_blank" rel="noopener">scripts/fetch.js</a>. Complexity: one linear pass <code>O(n)</code> over the feed entries, plus a sort of at most a few dozen items.</p>
     </section>
   </main>
 
-  <footer><p>Video titles and links belong to Rockstar Games. This site only links to them and is not affiliated with Rockstar Games.</p></footer>
+  <footer>
+    <div class="wrap footer-inner">
+      <p>Video titles and links belong to Rockstar Games. This site only links to them and is not affiliated with Rockstar Games.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      var lbl = document.getElementById("theme-label");
+      if (!btn || !lbl) return;
+      btn.addEventListener("click", function () {
+        var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", next);
+        lbl.textContent = next === "light" ? "DARK" : "LIGHT";
+      });
+    })();
+  </script>
 </body>
 </html>
