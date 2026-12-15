@@ -2,8 +2,38 @@
   "layer": "Massachusetts rule changes",
   "source": "Massachusetts Legislature Public API, session laws",
   "sourceUrl": "https://malegislature.gov/api/swagger/index.html",
-  "updated": "2026-12-12T01:19:47.083Z",
+  "updated": "2026-12-15T08:45:48.649Z",
   "items": [
+    {
+      "title": "AN ACT EXTENDING THE TIME FOR THE TOWN OF BOXFORD TO GRANT 2 ADDITIONAL LICENSES FOR THE SALE OF ALCOHOLIC BEVERAGES TO BE DRUNK ON THE PREMISES",
+      "chapter": "Chapter 290 of 2026",
+      "status": "Approved by the Governor, December 14, 2026",
+      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter290"
+    },
+    {
+      "title": "AN ACT AUTHORIZING THE TOWN OF SOUTH HADLEY TO GRANT 6 ADDITIONAL LICENSES FOR THE SALE OF ALL ALCOHOLIC BEVERAGES",
+      "chapter": "Chapter 289 of 2026",
+      "status": "Approved by the Governor, December 14, 2026",
+      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter289"
+    },
+    {
+      "title": "AN ACT AMENDING THE CHARTER OF THE TOWN OF WESTBOROUGH",
+      "chapter": "Chapter 288 of 2026",
+      "status": "Approved by the Governor, December 3, 2026",
+      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter288"
+    },
+    {
+      "title": "AN ACT AUTHORIZING THE TOWN OF WEBSTER TO GRANT AN ADDITIONAL LICENSE FOR THE SALE OF ALL ALCOHOLIC BEVERAGES NOT TO BE DRUNK ON THE PREMISES",
+      "chapter": "Chapter 287 of 2026",
+      "status": "Approved by the Governor, December 3, 2026",
+      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter287"
+    },
+    {
+      "title": "AN ACT AUTHORIZING THE TOWN OF MILLIS TO ESTABLISH A MEANS-TESTED SENIOR CITIZEN PROPERTY TAX EXEMPTION FOR SCHOOL BUILDING CONSTRUCTION PROJECTS",
+      "chapter": "Chapter 286 of 2026",
+      "status": "Approved by the Governor, December 3, 2026",
+      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter286"
+    },
     {
       "title": "AN ACT TO PROTECT WATER AND NATURE",
       "chapter": "Chapter 285 of 2026",
@@ -33,36 +63,6 @@
       "chapter": "Chapter 281 of 2026",
       "status": "Approved by the Governor, December 1, 2026",
       "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter281"
-    },
-    {
-      "title": "AN ACT DIRECTING THE CITY OF BOSTON POLICE DEPARTMENT TO WAIVE THE MAXIMUM AGE REQUIREMENT FOR POLICE OFFICERS FOR LUISA FERNANDES",
-      "chapter": "Chapter 280 of 2026",
-      "status": "Approved by the Governor, December 1, 2026",
-      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter280"
-    },
-    {
-      "title": "AN ACT DIRECTING THE CITY OF BOSTON POLICE DEPARTMENT TO WAIVE THE MAXIMUM AGE REQUIREMENT FOR POLICE OFFICERS FOR CONSTANTINOS PAPADOPOULOS",
-      "chapter": "Chapter 279 of 2026",
-      "status": "Approved by the Governor, December 1, 2026",
-      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter279"
-    },
-    {
-      "title": "AN ACT DESIGNATING APRIL 5 AS OKUR-CHUNG NEURODEVELOPMENTAL SYNDROME AWARENESS DAY",
-      "chapter": "Chapter 278 of 2026",
-      "status": "Approved by the Governor, November 24, 2026",
-      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter278"
-    },
-    {
-      "title": "AN ACT ESTABLISHING A SICK LEAVE BANK FOR GINA DELLAGATTA, AN EMPLOYEE OF THE DEPARTMENT OF MENTAL HEALTH",
-      "chapter": "Chapter 277 of 2026",
-      "status": "Approved by the Governor, November 24, 2026",
-      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter277"
-    },
-    {
-      "title": "AN ACT DIRECTING THE CITY OF BOSTON POLICE DEPARTMENT TO WAIVE THE MAXIMUM AGE REQUIREMENT FOR POLICE OFFICERS FOR EDNY JOSEPH",
-      "chapter": "Chapter 276 of 2026",
-      "status": "Approved by the Governor, November 24, 2026",
-      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter276"
     }
   ]
 }
