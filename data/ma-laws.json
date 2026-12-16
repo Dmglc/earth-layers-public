@@ -2,8 +2,32 @@
   "layer": "Massachusetts rule changes",
   "source": "Massachusetts Legislature Public API, session laws",
   "sourceUrl": "https://malegislature.gov/api/swagger/index.html",
-  "updated": "2026-12-15T08:45:48.649Z",
+  "updated": "2026-12-16T20:21:06.102Z",
   "items": [
+    {
+      "title": "AN ACT AMENDING THE CHARTER OF THE TOWN OF MIDDLETON",
+      "chapter": "Chapter 294 of 2026",
+      "status": "Approved by the Governor, December 11, 2026",
+      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter294"
+    },
+    {
+      "title": "AN ACT PROVIDING INJURED ON DUTY COMPENSATION TO CHELMSFORD FIREFIGHTER NICHOLAS SPINALE",
+      "chapter": "Chapter 293 of 2026",
+      "status": "Approved by the Governor, December 11, 2026",
+      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter293"
+    },
+    {
+      "title": "AN ACT DIRECTING THE CITY OF BOSTON POLICE DEPARTMENT TO WAIVE THE MAXIMUM AGE REQUIREMENT FOR POLICE OFFICERS FOR JOSE ORTIZ ",
+      "chapter": "Chapter 292 of 2026",
+      "status": "Approved by the Governor, December 3, 2026",
+      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter292"
+    },
+    {
+      "title": "AN ACT DIRECTING THE CITY OF BOSTON POLICE DEPARTMENT TO WAIVE THE MAXIMUM AGE REQUIREMENT FOR POLICE OFFICERS FOR GISSELL MELO",
+      "chapter": "Chapter 291 of 2026",
+      "status": "Approved by the Governor, December 3, 2026",
+      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter291"
+    },
     {
       "title": "AN ACT EXTENDING THE TIME FOR THE TOWN OF BOXFORD TO GRANT 2 ADDITIONAL LICENSES FOR THE SALE OF ALCOHOLIC BEVERAGES TO BE DRUNK ON THE PREMISES",
       "chapter": "Chapter 290 of 2026",
@@ -39,30 +63,6 @@
       "chapter": "Chapter 285 of 2026",
       "status": "Approved by the People at the State Election, November 3, 2026",
       "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter285"
-    },
-    {
-      "title": "AN ACT TO IMPROVE ACCESS TO PUBLIC RECORDS",
-      "chapter": "Chapter 284 of 2026",
-      "status": "Approved by the People at the State Election, November 3, 2026",
-      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter284"
-    },
-    {
-      "title": "AN ACT RELATIVE TO LABOR RELATIONS POLICIES FOR COMMITTEE FOR PUBLIC COUNSEL SERVICES EMPLOYEES",
-      "chapter": "Chapter 283 of 2026",
-      "status": "Approved by the People at the State Election, November 3, 2026",
-      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter283"
-    },
-    {
-      "title": "AN ACT RELATIVE TO ELECTION DAY REGISTRATION.",
-      "chapter": "Chapter 282 of 2026",
-      "status": "Approved by the People at the State Election, November 3, 2026",
-      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter282"
-    },
-    {
-      "title": "AN ACT UPDATING THE MOVE OVER LAW",
-      "chapter": "Chapter 281 of 2026",
-      "status": "Approved by the Governor, December 1, 2026",
-      "link": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter281"
     }
   ]
 }
