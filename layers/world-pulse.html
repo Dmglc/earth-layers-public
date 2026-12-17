@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="darkreader-lock">
+  <title>World Pulse | Global Telemetry, News Wire &amp; 6-Continent Comparison Dashboard</title>
+  <meta name="description" content="Live planetary observatory tracking global USGS earthquakes, NASA EONET hazards, NOAA space weather, 6-continent news wires, and 22-nation World Bank macro comparisons.">
+  <style>
+    :root {
+      --bg:#050911; --panel:#0c1322; --panel2:#101a2d; --border:#1f304b;
+      --txt:#edf4fd; --muted:#92a7c4; --acc:#2dd4bf; --acc2:#38bdf8; --gold:#fbbf24; --good:#34d399; --hot:#f87171;
+    }
+    [data-theme="light"] {
+      --bg:#f4f7fb; --panel:#ffffff; --panel2:#eef3f9; --border:#cbd5e1;
+      --txt:#0f172a; --muted:#475569; --acc:#0d9488; --acc2:#0284c7; --gold:#b45309; --good:#059669; --hot:#dc2626;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family:'Segoe UI', system-ui, -apple-system, sans-serif;
+      background:var(--bg); color:var(--txt); line-height:1.5;
+      background-image:radial-gradient(circle at 10% 8%, rgba(45,212,191,0.12), transparent 34%),
+                       radial-gradient(circle at 90% 14%, rgba(56,189,248,0.10), transparent 36%);
+    }
+    .wrap { max-width:1240px; margin:0 auto; padding:18px 22px 60px; }
+    header {
+      display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;
+      padding:12px 0 20px; border-bottom:1px solid var(--border); margin-bottom:20px;
+    }
+    .brand { display:flex; align-items:center; gap:10px; font-family:Consolas,monospace; font-weight:700; font-size:14px; letter-spacing:1px; }
+    .led { width:9px; height:9px; border-radius:50%; background:var(--acc); box-shadow:0 0 10px var(--acc); }
+    nav { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    nav a, .btn {
+      color:var(--txt); text-decoration:none; font-size:12.5px; font-weight:700;
+      padding:7px 12px; border-radius:8px; border:1px solid var(--border); background:var(--panel); cursor:pointer;
+    }
+    nav a:hover, .btn:hover { border-color:var(--acc); color:var(--acc); }
+    .card {
+      background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px 20px;
+      box-shadow:0 12px 30px rgba(0,0,0,0.22); margin-bottom:18px;
+    }
+    .eyebrow {
+      font-family:Consolas,monospace; font-size:11.5px; font-weight:700; letter-spacing:1.6px;
+      text-transform:uppercase; color:var(--acc); margin-bottom:6px;
+    }
+    h1 { font-size:32px; line-height:1.12; font-weight:800; letter-spacing:-0.6px; margin-bottom:8px; }
+    h1 span { color:var(--acc2); }
+    h2 { font-size:19px; font-weight:800; letter-spacing:-0.3px; }
+    .sub { color:var(--muted); font-size:14.5px; }
+
+    .hud { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; margin-top:16px; }
+    .kpi { background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+    .kpi-l { font-family:Consolas,monospace; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.8px; }
+    .kpi-v { font-size:23px; font-weight:800; margin-top:2px; }
+    .kpi-s { font-size:12px; color:var(--good); }
+
+    .trip-list { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:10px; margin-top:10px; }
+    .trip {
+      background:var(--panel2); border:1px solid rgba(251,191,36,0.38); border-radius:10px; padding:11px 14px;
+      display:flex; flex-direction:column; gap:5px;
+    }
+    .trip-tag { font-family:Consolas,monospace; font-size:11px; font-weight:700; color:var(--gold); }
+    .trip-msg { font-size:13.5px; font-weight:600; }
+    .trip a { color:var(--acc2); font-size:12px; text-decoration:none; font-weight:700; }
+
+    .map-grid { display:grid; grid-template-columns:1.75fr 1fr; gap:16px; align-items:stretch; }
+    @media (max-width:920px) { .map-grid { grid-template-columns:1fr; } }
+    .map-box { background:#060c18; border:1px solid var(--border); border-radius:12px; overflow:hidden; position:relative; }
+    #globeSvg { display:block; width:100%; height:auto; }
+    .inspector { background:var(--panel2); border:1px solid var(--border); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+    .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin-bottom:10px; align-items:center; }
+    .dot-q { display:inline-block; width:10px; height:10px; border-radius:50%; background:#f87171; margin-right:5px; }
+    .dot-e { display:inline-block; width:10px; height:10px; transform:rotate(45deg); background:#2dd4bf; margin-right:6px; }
+    .pin { cursor:pointer; transition:opacity 0.15s; }
+    .pin:hover { opacity:1 !important; }
+
+    .sec-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin:24px 0 12px; }
+    .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .pill {
+      background:var(--panel2); color:var(--muted); border:1px solid var(--border); border-radius:999px;
+      padding:6px 13px; font-size:12.5px; font-weight:700; cursor:pointer;
+    }
+    .pill.active { background:var(--acc); color:#041518; border-color:var(--acc); }
+    select, input[type="search"] {
+      background:var(--panel2); color:var(--txt); border:1px solid var(--border); border-radius:8px;
+      padding:7px 12px; font-size:13.5px; font-weight:600;
+    }
+
+    .news-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(310px, 1fr)); gap:12px; }
+    .news-card { background:var(--panel2); border:1px solid var(--border); border-radius:11px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; }
+    .news-meta { display:flex; justify-content:space-between; font-family:Consolas,monospace; font-size:11px; color:var(--gold); font-weight:700; }
+    .news-title { font-size:14.5px; font-weight:700; color:var(--txt); }
+    .news-sum { font-size:12.5px; color:var(--muted); }
+    .news-link { font-size:12px; color:var(--acc2); text-decoration:none; font-weight:700; margin-top:auto; }
+    .news-link:hover { text-decoration:underline; }
+
+    .duel-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-bottom:18px; }
+    .duel-card { background:var(--panel2); border:1px solid var(--border); border-radius:11px; padding:13px 15px; }
+    .duel-title { font-family:Consolas,monospace; font-size:11.5px; color:var(--muted); text-transform:uppercase; margin-bottom:9px; }
+    .bar-row { margin-bottom:8px; }
+    .bar-meta { display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; margin-bottom:4px; }
+    .track { height:9px; border-radius:99px; background:rgba(148,163,184,0.18); overflow:hidden; }
+    .fill-a { height:100%; border-radius:99px; background:linear-gradient(90deg, #2dd4bf, #38bdf8); }
+    .fill-b { height:100%; border-radius:99px; background:linear-gradient(90deg, #f59e0b, #fbbf24); }
+
+    .rank-list { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+    .rank-row {
+      display:grid; grid-template-columns:34px 175px 100px 1fr 115px 52px; gap:10px; align-items:center;
+      background:var(--panel2); border:1px solid var(--border); border-radius:9px; padding:9px 13px;
+    }
+    @media (max-width:780px) { .rank-row { grid-template-columns:28px 130px 1fr 90px; } .rank-cont, .rank-yr { display:none; } }
+    .rank-row.uga { border-color:var(--acc); box-shadow:0 0 0 1px rgba(45,212,191,0.35); }
+    .rank-num { font-family:Consolas,monospace; font-weight:700; color:var(--muted); font-size:12.5px; }
+    .rank-name { font-weight:700; font-size:13.5px; }
+    .rank-cont { font-family:Consolas,monospace; font-size:11px; color:var(--muted); }
+    .rank-bar { height:11px; border-radius:99px; background:rgba(148,163,184,0.16); overflow:hidden; }
+    .rank-fill { height:100%; border-radius:99px; background:linear-gradient(90deg, #38bdf8, #2dd4bf); }
+    .rank-row.uga .rank-fill { background:linear-gradient(90deg, #f59e0b, #34d399); }
+    .rank-val { text-align:right; font-family:Consolas,monospace; font-weight:700; font-size:13px; }
+    .rank-yr { text-align:right; font-family:Consolas,monospace; font-size:11px; color:var(--muted); }
+    footer { margin-top:28px; padding-top:14px; border-top:1px solid var(--border); font-size:12px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="led"></span> EARTH LAYERS // WORLD PULSE GLOBAL WATCHER</div>
+      <nav>
+        <a href="../index.html">Earth Cutaway</a>
+        <a href="africa-compare.html">Africa Focus</a>
+        <a href="https://dmglc.github.io/">Portfolio</a>
+        <button type="button" class="btn" id="themeBtn">Light Mode</button>
+      </nav>
+    </header>
+
+    <section class="card">
+      <div class="eyebrow" id="stamp">LOADING PLANETARY TELEMETRY...</div>
+      <h1>Global Observatory &amp; <span>6-Continent Comparator</span></h1>
+      <p class="sub">Real-time planetary telemetry (USGS M4.5+ earthquakes, NASA EONET hazards, NOAA space weather), 6-continent neutral news wires (UN, GDACS, BBC, Al Jazeera, WHO), and a 22-nation World Bank comparison engine.</p>
+      <div class="hud" id="hud"></div>
+    </section>
+
+    <section class="card">
+      <div class="eyebrow">PRIORITY GLOBAL TRIPWIRES</div>
+      <div class="trip-list" id="tripList"></div>
+    </section>
+
+    <div class="sec-head">
+      <h2>1. Live Planetary Map (USGS Earthquakes + NASA EONET Hazards)</h2>
+      <div class="legend">
+        <label><input type="checkbox" id="chkQuakes" checked> <span class="dot-q"></span>M4.5+ Earthquakes (24h)</label>
+        <label><input type="checkbox" id="chkEvents" checked> <span class="dot-e"></span>NASA Active Hazards</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="map-grid">
+        <div class="map-box">
+          <svg id="globeSvg" viewBox="0 0 1000 500" role="img" aria-label="Global map of live earthquakes and natural events"></svg>
+        </div>
+        <div class="inspector" id="inspector">
+          <div class="eyebrow">EVENT INSPECTOR</div>
+          <div id="inspTitle" style="font-size:17px;font-weight:800;">Click any glowing marker on the globe</div>
+          <div id="inspMeta" style="font-size:13px;color:var(--muted);">Showing top planetary events from USGS and NASA EONET. Hover or click any dot/diamond to inspect coordinates, magnitude, and official source.</div>
+          <div id="inspList" style="display:flex;flex-direction:column;gap:8px;margin-top:6px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2>2. Global &amp; Continental News Wire</h2>
+      <div class="controls">
+        <input type="search" id="newsSearch" placeholder="Filter wire (Uganda, Haiti, AI, trade...)" aria-label="Filter global news">
+      </div>
+    </div>
+    <div class="card">
+      <div class="controls" id="regBtns" style="margin-bottom:14px;"></div>
+      <div class="news-grid" id="newsGrid"></div>
+    </div>
+
+    <div class="sec-head">
+      <h2>3. Global Head-to-Head &amp; 6-Continent Comparison (World Bank v2)</h2>
+      <div class="controls">
+        <select id="selA" aria-label="Country A"></select>
+        <span style="font-weight:800;color:var(--muted)">vs</span>
+        <select id="selB" aria-label="Country B"></select>
+      </div>
+    </div>
+    <div class="card">
+      <div class="duel-grid" id="duelGrid"></div>
+      <div class="controls" id="contBtns" style="margin-bottom:10px;"></div>
+      <div class="controls" id="metricBtns" style="margin-bottom:10px;"></div>
+      <div class="rank-list" id="rankList"></div>
+    </div>
+
+    <footer>
+      <span id="healthLine">Sources: USGS, NASA EONET, NOAA SWPC, UN News, GDACS, BBC, Al Jazeera, WHO, World Bank v2.</span>
+      <span>Zero trackers &middot; Zero innerHTML &middot; Automated fail-safe pipeline.</span>
+    </footer>
+  </div>
+
+<script src="../data/world_pulse_data.js"></script>
+<script>
+const METRICS = [
+  { key:"gdp_per_capita", label:"GDP per Capita", fmt:v=>"$"+Math.round(v).toLocaleString("en-US"), lowerBetter:false },
+  { key:"gdp_usd", label:"Total GDP", fmt:v=>v>=1e12?"$"+(v/1e12).toFixed(2)+"T":"$"+(v/1e9).toFixed(1)+"B", lowerBetter:false },
+  { key:"inflation_pct", label:"Inflation (CPI)", fmt:v=>v.toFixed(2)+"%", lowerBetter:true },
+  { key:"electricity_pct", label:"Electricity Access", fmt:v=>v.toFixed(1)+"%", lowerBetter:false },
+  { key:"internet_pct", label:"Internet Usage", fmt:v=>v.toFixed(1)+"%", lowerBetter:false },
+  { key:"life_expectancy", label:"Life Expectancy", fmt:v=>v.toFixed(1)+" yrs", lowerBetter:false },
+  { key:"remittances_gdp_pct", label:"Remittances % GDP", fmt:v=>v.toFixed(2)+"%", lowerBetter:false },
+  { key:"population", label:"Population", fmt:v=>(v/1e6).toFixed(1)+"M", lowerBetter:false }
+];
+
+const REGIONS = [
+  ["all","All World"], ["africa","Africa & Uganda"], ["americas","Americas"],
+  ["europe","Europe"], ["middle_east","Middle East"], ["asia_pacific","Asia-Pacific"],
+  ["health","WHO / Health"], ["global","UN / Global"]
+];
+
+const CONTINENTS = ["All 6 Continents", "Africa", "North America", "South America", "Europe", "Asia-Pacific", "Oceania"];
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+function svgEl(tag, attrs) {
+  const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  Object.entries(attrs || {}).forEach(([k,v])=> n.setAttribute(k, String(v)));
+  return n;
+}
+function safeUrl(u) {
+  try { const p = new URL(u); return (p.protocol==="https:"||p.protocol==="http:") ? p.href : "#"; } catch { return "#"; }
+}
+function proj(lon, lat) {
+  return [(lon + 180) * (1000 / 360), (90 - lat) * (500 / 180)];
+}
+
+// Clean simplified continental landmass polygons (equirectangular schematic)
+const LAND = [
+  "M 70,70 L 245,65 L 300,110 L 250,185 L 220,210 L 180,225 L 155,195 L 110,165 Z", // North America
+  "M 235,235 L 305,245 L 345,305 L 310,415 L 275,445 L 255,370 L 228,285 Z", // South America
+  "M 460,72 L 580,68 L 595,120 L 555,155 L 480,152 L 455,122 Z", // Europe
+  "M 465,165 L 575,168 L 620,235 L 580,355 L 535,385 L 495,310 L 455,235 Z", // Africa
+  "M 580,75 L 885,78 L 910,155 L 845,235 L 745,255 L 675,235 L 605,195 Z", // Asia
+  "M 790,310 L 895,315 L 905,395 L 820,400 Z" // Australia
+];
+
+let DATA = null;
+let activeNewsReg = "all";
+let activeCont = "All 6 Continents";
+let activeMetric = "gdp_per_capita";
+
+function renderAll(d) {
+  DATA = d;
+  document.getElementById("stamp").textContent = "LIVE PULL: " + d.updated_local + " (" + d.updated_utc + ")";
+
+  // HUD
+  const hud = document.getElementById("hud");
+  hud.replaceChildren();
+  const topQ = d.quakes && d.quakes[0];
+  const kp = d.space_weather && d.space_weather.kp !== null ? d.space_weather.kp : "n/a";
+  [
+    ["USGS M4.5+ Quakes (24h)", String((d.quakes||[]).length), topQ ? "Peak M"+topQ.mag+" "+topQ.place.slice(0,26) : "Calm"],
+    ["NASA Active Hazards", String((d.natural_events||[]).length), "Wildfires, storms, volcanoes"],
+    ["NOAA Space Weather", "Kp " + kp, (d.space_weather&&d.space_weather.scale)||"Checked"],
+    ["Global News Wire", String((d.news||[]).length) + " stories", (d.countries||[]).length + " nations in World Bank matrix"]
+  ].forEach(([l,v,s])=>{
+    const k = el("div","kpi");
+    k.append(el("div","kpi-l",l), el("div","kpi-v",v), el("div","kpi-s",s));
+    hud.appendChild(k);
+  });
+
+  // Tripwires
+  const tl = document.getElementById("tripList");
+  tl.replaceChildren();
+  const trips = d.tripwires || [];
+  if (!trips.length) {
+    tl.appendChild(el("div","trip","No high-severity planetary or priority regional tripwires triggered in this pull."));
+  } else {
+    trips.forEach(t=>{
+      const card = el("div","trip");
+      const a = el("a","", "Open official source ->");
+      a.href = safeUrl(t.url); a.target = "_blank"; a.rel = "noopener noreferrer";
+      card.append(el("div","trip-tag", t.level + " // " + t.category), el("div","trip-msg", t.msg), a);
+      tl.appendChild(card);
+    });
+  }
+
+  renderMap();
+  renderNewsControls();
+  renderNews();
+  setupComparator();
+  document.getElementById("healthLine").textContent = "Feed health: USGS " + (d.health.usgs_quakes||"") + " | NASA " + (d.health.nasa_eonet||"") + " | NOAA " + (d.health.noaa_kp||"") + " | World Bank " + (d.health.world_bank||"");
+}
+
+function inspectItem(title, meta, url) {
+  document.getElementById("inspTitle").textContent = title;
+  const m = document.getElementById("inspMeta");
+  m.replaceChildren();
+  m.append(el("div","", meta));
+  if (url) {
+    const a = el("a","", "Open official event page ->");
+    a.href = safeUrl(url); a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.style.cssText = "display:inline-block;margin-top:8px;color:var(--acc2);font-weight:700;text-decoration:none;";
+    m.appendChild(a);
+  }
+}
+
+function renderMap() {
+  const svg = document.getElementById("globeSvg");
+  svg.replaceChildren();
+  svg.appendChild(svgEl("rect",{x:0,y:0,width:1000,height:500,fill:"#060d1a"}));
+  for (let x=100; x<1000; x+=100) svg.appendChild(svgEl("line",{x1:x,y1:0,x2:x,y2:500,stroke:"rgba(148,163,184,0.10)","stroke-width":1}));
+  for (let y=50; y<500; y+=50) svg.appendChild(svgEl("line",{x1:0,y1:y,x2:1000,y2:y,stroke:"rgba(148,163,184,0.10)","stroke-width":1}));
+  svg.appendChild(svgEl("line",{x1:0,y1:250,x2:1000,y2:250,stroke:"rgba(45,212,191,0.22)","stroke-dasharray":"4 4"}));
+  LAND.forEach(d=> svg.appendChild(svgEl("path",{d,fill:"#112038",stroke:"rgba(56,189,248,0.26)","stroke-width":1.2})));
+
+  // Pin Kampala / Uganda & Boston reference beacons
+  [[32.58,0.35,"Kampala, UG","#34d399"], [-71.06,42.36,"Boston, US","#38bdf8"]].forEach(([lon,lat,lbl,col])=>{
+    const [x,y] = proj(lon,lat);
+    svg.appendChild(svgEl("circle",{cx:x,cy:y,r:4,fill:col}));
+    const t = svgEl("text",{x:x+7,y:y+4,fill:col,"font-size":10,"font-family":"Consolas,monospace","font-weight":700});
+    t.textContent = lbl;
+    svg.appendChild(t);
+  });
+
+  const showQ = document.getElementById("chkQuakes").checked;
+  const showE = document.getElementById("chkEvents").checked;
+
+  if (showQ) {
+    (DATA.quakes||[]).forEach(q=>{
+      const [x,y] = proj(q.lon, q.lat);
+      const r = Math.max(4, (q.mag - 3.5) * 4.2);
+      const col = q.mag >= 6.0 ? "#ef4444" : "#f59e0b";
+      const c = svgEl("circle",{cx:x,cy:y,r,fill:col,opacity:0.78,stroke:"#fff","stroke-width":0.8,class:"pin"});
+      c.addEventListener("click", ()=> inspectItem("M"+q.mag+" Earthquake: "+q.place, "Time: "+q.time_utc+" | Depth: "+q.depth_km+" km | Lat/Lon: "+q.lat+", "+q.lon, q.url));
+      svg.appendChild(c);
+    });
+  }
+  if (showE) {
+    (DATA.natural_events||[]).forEach(ev=>{
+      if (ev.lon===null || ev.lat===null) return;
+      const [x,y] = proj(ev.lon, ev.lat);
+      const p = svgEl("polygon",{points:`${x},${y-6} ${x+6},${y} ${x},${y+6} ${x-6},${y}`,fill:"#2dd4bf",opacity:0.85,stroke:"#041518","stroke-width":1,class:"pin"});
+      p.addEventListener("click", ()=> inspectItem("NASA EONET ["+ev.category+"]: "+ev.title, "Date: "+ev.date+" | Coordinates: "+ev.lat+", "+ev.lon, ev.url));
+      svg.appendChild(p);
+    });
+  }
+
+  // Populate top 5 quick-click list in inspector
+  const il = document.getElementById("inspList");
+  il.replaceChildren();
+  (DATA.quakes||[]).slice(0,3).forEach(q=>{
+    const b = el("button","btn","M"+q.mag+" "+q.place.slice(0,38));
+    b.style.textAlign="left";
+    b.addEventListener("click", ()=> inspectItem("M"+q.mag+" Earthquake: "+q.place, "Time: "+q.time_utc+" | Depth: "+q.depth_km+" km", q.url));
+    il.appendChild(b);
+  });
+  (DATA.natural_events||[]).slice(0,2).forEach(ev=>{
+    const b = el("button","btn","["+ev.category+"] "+ev.title.slice(0,34));
+    b.style.textAlign="left";
+    b.addEventListener("click", ()=> inspectItem("NASA EONET: "+ev.title, "Category: "+ev.category+" | Date: "+ev.date, ev.url));
+    il.appendChild(b);
+  });
+}
+
+function renderNewsControls() {
+  const box = document.getElementById("regBtns");
+  box.replaceChildren();
+  REGIONS.forEach(([id, lbl])=>{
+    const b = el("button","pill"+(id===activeNewsReg?" active":""), lbl);
+    b.addEventListener("click", ()=>{
+      activeNewsReg = id;
+      box.querySelectorAll(".pill").forEach(p=>p.classList.remove("active"));
+      b.classList.add("active");
+      renderNews();
+    });
+    box.appendChild(b);
+  });
+}
+
+function renderNews() {
+  const q = (document.getElementById("newsSearch").value||"").trim().toLowerCase();
+  const box = document.getElementById("newsGrid");
+  box.replaceChildren();
+  const list = (DATA.news||[]).filter(n=>{
+    if (activeNewsReg !== "all" && n.region !== activeNewsReg) return false;
+    if (q && !(n.title+" "+n.summary+" "+n.source).toLowerCase().includes(q)) return false;
+    return true;
+  }).slice(0, 18);
+  if (!list.length) {
+    box.appendChild(el("div","news-card","No wire items match this filter right now."));
+    return;
+  }
+  list.forEach(n=>{
+    const c = el("div","news-card");
+    const meta = el("div","news-meta");
+    meta.append(el("span","", n.region.toUpperCase()+" // "+n.source), el("span","", n.published.slice(0,16)));
+    const a = el("a","news-link","Read primary report ->");
+    a.href = safeUrl(n.url); a.target="_blank"; a.rel="noopener noreferrer";
+    c.append(meta, el("div","news-title", n.title), el("div","news-sum", n.summary), a);
+    box.appendChild(c);
+  });
+}
+
+function setupComparator() {
+  const countries = DATA.countries || [];
+  const sA = document.getElementById("selA"), sB = document.getElementById("selB");
+  sA.replaceChildren(); sB.replaceChildren();
+  countries.forEach(c=>{
+    const o1 = el("option","", c.name+" ("+c.continent+")"); o1.value=c.iso3; sA.appendChild(o1);
+    const o2 = el("option","", c.name+" ("+c.continent+")"); o2.value=c.iso3; sB.appendChild(o2);
+  });
+  sA.value = "UGA"; sB.value = "USA";
+  sA.onchange = renderDuel; sB.onchange = renderDuel;
+  renderDuel();
+
+  const cb = document.getElementById("contBtns");
+  cb.replaceChildren();
+  CONTINENTS.forEach(cn=>{
+    const b = el("button","pill"+(cn===activeCont?" active":""), cn);
+    b.addEventListener("click", ()=>{
+      activeCont = cn;
+      cb.querySelectorAll(".pill").forEach(p=>p.classList.remove("active"));
+      b.classList.add("active");
+      renderLeaderboard();
+    });
+    cb.appendChild(b);
+  });
+
+  const mb = document.getElementById("metricBtns");
+  mb.replaceChildren();
+  METRICS.forEach(m=>{
+    const b = el("button","pill"+(m.key===activeMetric?" active":""), m.label);
+    b.addEventListener("click", ()=>{
+      activeMetric = m.key;
+      mb.querySelectorAll(".pill").forEach(p=>p.classList.remove("active"));
+      b.classList.add("active");
+      renderLeaderboard();
+    });
+    mb.appendChild(b);
+  });
+  renderLeaderboard();
+}
+
+function renderDuel() {
+  const countries = DATA.countries || [];
+  const a = countries.find(c=>c.iso3===document.getElementById("selA").value);
+  const b = countries.find(c=>c.iso3===document.getElementById("selB").value);
+  if (!a || !b) return;
+  const grid = document.getElementById("duelGrid");
+  grid.replaceChildren();
+  METRICS.forEach(m=>{
+    const va = a[m.key], vb = b[m.key];
+    if (va === undefined || vb === undefined) return;
+    const mx = Math.max(va, vb, 0.0001);
+    const card = el("div","duel-card");
+    card.appendChild(el("div","duel-title", m.label));
+    [[a,va,"fill-a"],[b,vb,"fill-b"]].forEach(([c,val,cls])=>{
+      const row = el("div","bar-row");
+      const meta = el("div","bar-meta");
+      meta.append(el("span","", c.name+" ("+(c[m.key+"_year"]||"")+")"), el("span","", m.fmt(val)));
+      const tr = el("div","track");
+      const fl = el("div",cls);
+      fl.style.width = Math.max(4, Math.round((val/mx)*100))+"%";
+      tr.appendChild(fl);
+      row.append(meta, tr);
+      card.appendChild(row);
+    });
+    grid.appendChild(card);
+  });
+}
+
+function renderLeaderboard() {
+  const m = METRICS.find(x=>x.key===activeMetric);
+  let list = (DATA.countries||[]).filter(c=> c[m.key]!==undefined && (activeCont==="All 6 Continents" || c.continent===activeCont));
+  list.sort((x,y)=> m.lowerBetter ? (x[m.key]-y[m.key]) : (y[m.key]-x[m.key]));
+  const mx = Math.max(...list.map(x=>x[m.key]), 0.0001);
+  const box = document.getElementById("rankList");
+  box.replaceChildren();
+  list.forEach((c, idx)=>{
+    const row = el("div","rank-row"+(c.iso3==="UGA"?" uga":""));
+    const bar = el("div","rank-bar");
+    const fl = el("div","rank-fill");
+    fl.style.width = Math.max(4, Math.round((c[m.key]/mx)*100))+"%";
+    bar.appendChild(fl);
+    row.append(
+      el("div","rank-num","#"+(idx+1)),
+      el("div","rank-name", c.name+(c.iso3==="UGA"?" *":"")),
+      el("div","rank-cont", c.continent),
+      bar,
+      el("div","rank-val", m.fmt(c[m.key])),
+      el("div","rank-yr", c[m.key+"_year"]||"")
+    );
+    box.appendChild(row);
+  });
+}
+
+document.getElementById("chkQuakes").addEventListener("change", ()=> DATA && renderMap());
+document.getElementById("chkEvents").addEventListener("change", ()=> DATA && renderMap());
+document.getElementById("newsSearch").addEventListener("input", ()=> DATA && renderNews());
+document.getElementById("themeBtn").addEventListener("click", ()=>{
+  const cur = document.documentElement.getAttribute("data-theme");
+  const next = cur==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme", next);
+  document.getElementById("themeBtn").textContent = next==="dark"?"Light Mode":"Dark Mode";
+});
+
+if (window.WORLD_PULSE_DATA) {
+  renderAll(window.WORLD_PULSE_DATA);
+} else {
+  fetch("../data/world_pulse.json").then(r=>r.json()).then(renderAll).catch(err=>{
+    document.getElementById("stamp").textContent = "Could not load world_pulse.json: " + err;
+  });
+}
+</script>
+</body>
+</html>
